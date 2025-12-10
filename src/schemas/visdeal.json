@@ -1,0 +1,56 @@
+{
+  "invoice_number": "Invoice number as issued by the vendor ", 
+  "date": "The date the invoice was issued, formatted as 'DD/MM/YYYY'.",
+  "due_date": "Date when payment is due (YYYY-MM-DD).",
+  "totalAmount": "The total monetary value of the invoice, calculated as netAmount + vatAmount. This is a floating-point number.",
+  "vatAmount": "The amount of Value Added Tax (VAT) applied to the invoice. This is a floating-point number.",
+  "netAmount": "The total amount of the invoice before any taxes are added. This is a floating-point number.",
+  "bank_details": {
+    "iban": "Bank account IBAN.",
+    "swift": "SWIFT/BIC code."
+  },
+  "currency": "The three-letter ISO 4217 currency code (e.g., 'EUR', 'USD', 'GBP').",
+  "poNumber": "The Purchase Order number associated with this invoice, if any. Null if not available.(e.g- PO2025-5753)",
+  "reference": "A general-purpose field for any other textual reference.",
+  "klantNr": "The customer's account number ('Klantnummer' in Dutch/German).",
+  "deliveryAddress": "The full physical address for the delivery of the goods.",
+  "supplierDetails": {
+    "name": "The full legal name of the supplier company.",
+    "seller_id": "Internal ID for the vendor (optional) ",
+    "eori": "EORI number — identify this when the document or OCR text contains customs-related identifiers used for cross-border trade. Usually found in export documents when goods move between countries (EU ↔ Non-EU). Example: NL123456789000.",
+    "vat_number": "VAT number — identify this when the document shows tax or intra-EU trade identifiers (used for domestic or intra-EU supply). Found near company details or tax sections, often in the format NL123456789B01.",
+    "email": "The supplier's contact email address.",
+    "phone": "Vendor contact phone number.",
+    "address": {
+      "streetAndNumber": "The street name and house/building number.",
+      "city": "The city of the supplier's address.",
+      "country": "The two-letter ISO 3166-1 alpha-2 country code (e.g., 'HU' for Hungary).",
+      "postalCode": "The postal or ZIP code.",
+      "districtName": "The district, state, or province.",
+      "poBox": "The Post Office box number, if applicable."
+    }
+  },
+  "customer": {
+    "customer_name": "Buyer’s name.",
+    "eori": "EORI number — identify this when the document or OCR text contains customs-related identifiers used for cross-border trade. Usually found in export documents when goods move between countries (EU ↔ Non-EU). Example: NL123456789000.",
+    "vat_number": "VAT number — identify this when the document shows tax or intra-EU trade identifiers (used for domestic or intra-EU supply). Found near company details or tax sections, often in the format NL123456789B01.",
+    "customer_address": {
+      "street": "Street address of the customer.",
+      "city": "City of the customer.",
+      "state": "State/Province of the customer.",
+      "postal_code": "Postal/ZIP code of the customer.",
+      "country": "Country of the customer."
+    }
+  },
+  "lineItems": [
+    {
+      "article": "The product's article number, SKU, or model code.",
+      "descriptionItem": "A brief, human-readable description of the article.",
+      "quantity": "The number of units of the article being purchased. This is an integer.",
+      "unitPrice": "The price for a single unit of the article. This is a floating-point number.",
+      "tax_rate": "Tax rate applied to this line article",
+      "tax_amount": "Tax amount applied to this line article",
+      "amount": "The total cost for this line item, calculated as quantity * unitPrice. This is a floating-point number."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "containers": [
+    { "pag_start_number":"page_number start this container details",
+      "container_number": "string (e.g., 'MSKU1234567')",
+      "seal_number": "string or null",
+      "container_type": "string (e.g., '40HQ')",
+
+      "invoice": {
+        "page_start_number":"start number of invoice",
+        "invoice_number": "string or null",
+        "invoice_date": "string or null",
+        "seller": "string or null",
+        "buyer": "string or null",
+        "currency": "string or null",
+        "items": [
+          {
+            "description": "string",
+            "hs_code": "string or null",
+            "origin_country": "string or null",
+            "quantity": "number or null",
+            "unit_price": "number or null",
+            "line_total": "number or null"
+          }
+        ],
+        "total_amount": "number or null",
+        "total_gross_weight": "number or null",
+        "total_net_weight": "number or null",
+        "page_end_number":"page end number of invoice"
+      },
+
+      "bill_of_lading": {
+        "page_start_number":"start number of bill of lading",
+        "bol_number": "string or null",
+        "shipper": "string or null",
+        "consignee": "string or null",
+        "notify_party": "string or null",
+        "vessel_name": "string or null",
+        "voyage_number": "string or null",
+        "port_of_loading": "string or null",
+        "port_of_discharge": "string or null",
+        "final_destination": "string or null",
+        "marks_numbers": "string or null",
+        "packages_count": "number or null",
+        "freight_terms": "string or null",
+        "page_end_number":"page end number of bill of lading"
+      },
+
+      "packing_list": {
+        "page_start_number":"page end number of packing list",
+        "packages": [
+          { 
+            "package_number": "string or null",
+            "package_type": "string or null",
+            "quantity": "number or null",
+            "net_weight": "number or null",
+            "gross_weight": "number or null",
+            "dimensions": "string or null",
+            "contents": "string or null"
+          }
+        ],
+        "total_packages": "number or null",
+        "total_volume": "number or null",
+        "page_end_number":"page end number of packing list"
+      },
+
+      "certificate": {
+        "page_start_number":"page end number of certificate",
+        "certificate_type": "string (e.g., 'Phytosanitary Certificate', 'COO')",
+        "certificate_number": "string or null",
+        "issuer": "string or null",
+        "issue_date": "string or null",
+        "goods_description": "string or null",
+        "remarks": "string or null",
+        "page_end_number":"page end number of certificate"
+      },
+      "page_end_number":"page number end this contianer details"
+    }
+  ],
+  "processing_time_seconds": "number"
+}

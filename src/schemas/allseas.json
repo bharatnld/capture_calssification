@@ -1,0 +1,15 @@
+{
+        "currency": "string (e.g., 'EUR')",
+        "total_gross_weight": "number (e.g., 25)",
+        "total_net_weight": "number (e.g., 19.2)",
+        "items": [
+            {
+                "goods_description": "string (e.g., 'FILTER ELEMENT')",
+                "hs_code": "string (e.g., '8421.2300')",
+                "country_of_origin": "string (e.g., 'DE')",
+                "quantity": "number (e.g., 40)",
+                "line_amount": "number (e.g., 3151.20)"
+            }
+        ],
+        "total_amount": "number (Sum of all line_total_sum values, e.g., 3151.20)"
+    }

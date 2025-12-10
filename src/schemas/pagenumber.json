@@ -1,0 +1,29 @@
+{
+  "containers": [
+    {
+      "container_number": "Container number printed on the document (e.g., MSKU1234567)",
+      "page_start_number": "Page number where the container documentation begins",
+      "page_end_number": "Page number where the container documentation ends",
+
+      "invoice": {
+        "page_start_number": "Start page number of the invoice for this container of this container",
+        "page_end_number": "End page number of the invoice for this container of this container"
+      },
+
+      "bill_of_lading": {
+        "page_start_number": "Start page number of the Bill of Lading section of this container",
+        "page_end_number": "End page number of the Bill of Lading section of this container"
+      },
+
+      "packing_list": {
+        "page_start_number": "Start page number of the packing list section of this container",
+        "page_end_number": "End page number of the packing list section of this container"
+      },
+
+      "certificate": {
+        "page_start_number": "Start page number of the certificate section of this container",
+        "page_end_number": "End page number of the certificate section of this container"
+      }
+    }
+  ]
+}
