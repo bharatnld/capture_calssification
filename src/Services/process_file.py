@@ -76,8 +76,8 @@ async def process_image_file(
       },
 
       "Export_certificate": {
-        "page_start_number": "Start page number of the Export_certificate section of this container else null if not exist.",
-        "page_end_number": "End page number of the Export_certificate section of this container if not exist."
+        "page_start_number": "Start page number of the Export_certificate section with thier packing things also with this of this container else null if not exist.",
+        "page_end_number": "End page number of the Export_certificate + packing things like same stamp on this so add in this section of this container if not exist."
       },
 
       "others": [
@@ -102,7 +102,7 @@ You must NOT guess or infer anything that is not explicitly present.
 
 Your tasks:
 
-1. Extract all text from the provided PDF pages.
+1. Extract all text from the provided PDF pages.then you check one by one page and track all container details and add correct container array.
 
 2. Detect all container sections in the PDF.
    - A PDF may contain 0, 1, or multiple containers.
@@ -189,26 +189,26 @@ JSON Schema to follow EXACTLY:
         },
         "extracted_data": {"gpt_extraction_output": extracted},
     }
-    try:
-        from Services.container_pdf_splitter import split_container_pdfs
+    # try:
+    #     from Services.container_pdf_splitter import split_container_pdfs
 
-        import io
+    #     import io
 
-        pdf_stream = io.BytesIO(file_bytes)
+    #     pdf_stream = io.BytesIO(file_bytes)
 
-        created_files = split_container_pdfs(
-            master_pdf=pdf_stream,
-            extraction_json=extracted,
-            output_dir=f"./output/{filename}"
-        )
+    #     created_files = split_container_pdfs(
+    #         master_pdf=pdf_stream,
+    #         extraction_json=extracted,
+    #         output_dir=f"./output/{filename}"
+    #     )
 
-        data["split_pdfs"] = created_files
+    #     data["split_pdfs"] = created_files
 
-    except Exception as e:
-        data["split_pdfs_error"] = str(e)
+    # except Exception as e:
+    #     data["split_pdfs_error"] = str(e)
 
-    # DocumentRepo().upsert(db, doc_id, data)
-    DocumentRepo().upsert(db, filename, data)
+    # # DocumentRepo().upsert(db, doc_id, data)
+    # DocumentRepo().upsert(db, filename, data)
     return data
 
 # from pdf2image import convert_from_bytes

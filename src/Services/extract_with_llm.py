@@ -55,7 +55,7 @@ async def extract_with_gemini(prompt: str, file_bytes: bytes = None) -> str:
 
     response = await asyncio.to_thread(
         client.models.generate_content,
-        model="gemini-2.5-flash",
+        model="gemini-3-pro-preview",
         contents=contents,
     )
 

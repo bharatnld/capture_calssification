@@ -1,30 +1,13 @@
-from Database.postgres_db import Base,engine
+from Database.postgres_db import Base, engine
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from Router import pdf_analysis, data
-from dotenv import load_dotenv              
+from Router import pdf_analysis, data, email_analysis
 
-
-
-
-
-
-
-
-
-
-
-
-# Create tables (for dev; in prod, use Alembic)
+# Create tables
 Base.metadata.create_all(bind=engine)
 
-#app = FastAPI(lifespan=lifespan)
 app = FastAPI()
-
-# origins = [
-#   ""
-# ]
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,19 +17,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
+# Routers
 app.include_router(pdf_analysis.router, prefix="/api")
+app.include_router(email_analysis.router, prefix="/api")
 app.include_router(data.router, prefix="/data", tags=["Data"])
 
-
-
-
 if __name__ == "__main__":
-    uvicorn.run("main:app",  port=4000, reload=True)
-
-
-
-
-#http://127.0.0.1:4000/docs
-
-# git hub push test
+    uvicorn.run("app:app", port=4000, reload=True)

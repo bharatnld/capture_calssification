@@ -45,3 +45,6 @@ async def ocr_bytes(
     return JSONResponse(
         content={"message": f"File {original_filename} processed", "data": result}
     )
+
+
+
